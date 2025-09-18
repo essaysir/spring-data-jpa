@@ -306,7 +306,9 @@ public interface UserRepository extends JpaRepository<User, Integer>, JpaSpecifi
 
 	Optional<User> deleteOneOptionalByLastname(String lastname);
 
-	/**
+    long deleteOneByFirstname(String firstname);
+
+    /**
 	 * Explicitly mapped to a procedure with name "plus1inout" in database.
 	 */
 	@Procedure("plus1inout") // DATAJPA-455

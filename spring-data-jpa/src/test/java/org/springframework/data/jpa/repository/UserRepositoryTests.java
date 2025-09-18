@@ -1593,6 +1593,14 @@ class UserRepositoryTests {
 		assertThat(result).isEqualTo(firstUser);
 	}
 
+    @Test // GH-4015
+    void deleteByReturnsLongPrimitive() {
+        flushTestUsers();
+
+        long deletedCount = repository.deleteOneByFirstname(firstUser.getFirstname());
+        assertThat(deletedCount).isEqualTo(1L);
+    }
+
 	@Test // GH-3995
 	void deleteOneOptionalByShouldReturnDeletedElement() {
 

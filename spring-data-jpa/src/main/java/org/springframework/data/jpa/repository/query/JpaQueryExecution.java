@@ -424,7 +424,10 @@ public abstract class JpaQueryExecution {
 			}
 
 			if (simpleBatch) {
-				return resultList.size();
+                if (ClassUtils.isAssignable(jpaQuery.getQueryMethod().getReturnType(), Long.class)) {
+                    return (long) resultList.size();
+                }
+                return resultList.size();
 			}
 
 			return collectionQuery ? resultList : CollectionUtils.firstElement(resultList);
